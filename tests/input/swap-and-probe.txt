@@ -1,0 +1,20 @@
+# The freeze's steps on a fresh pack folder: 2026-351#01 -> DEPTHS (the pack adopts), then back (a full swap).
+9500 down 38
+9600 press 4
+9700 up 38
+11000 turn 1 8
+12000 shot 01-depths-picked
+12500 press 55
+20000 shot 02-on-depths
+when "has no sounds saved" +8000 down 38
+when "has no sounds saved" +8100 press 4
+when "has no sounds saved" +8200 up 38
+when "has no sounds saved" +9500 turn 1 -8
+when "has no sounds saved" +11000 press 55
+# Liveness after the swap: the unit must answer keys (drum, synth, tape screens).
+50000 press 3
+52000 shot 05-drum
+55000 press 2
+57000 shot 06-synth
+60000 press 4
+62000 shot 07-tape

@@ -1,0 +1,93 @@
+{
+  "about": "tape sounds: each tape keeps its own eight synth and eight drum sounds and its master settings. Sounds: when the unit switches to another tape, the sounds on the slots are saved as the tape's set in this pack's hidden folder, and the new tape's set is put back on the slots; slots whose sound is the same on both tapes are not loaded again, the slot each instrument plays is loaded last, note keys are held back while a load runs, and the sets are saved one file a frame. Master settings: save_mod.cpp, save mod 4 by Reverdy-Carrasco (MIT, its notice at its top) as tape recall 5 has it, keeps the master EQ, the master effect with its switch, the compressor, M1 and M2 and the tape speed as the member save_mod of the tape's file. A tape that keeps no master settings yet gets the factory mixer when the unit switches to it (the tape on screen at power-on keeps what plays). Two switches in the settings under PACKS, TAPE SOUNDS, both on from the start: SOUNDS PER TAPE and MIXER PER TAPE. Needs base 58 (sound sets). It changes no place of the firmware.",
+  "name": "tape sounds",
+  "version": 8,
+  "interface": 1,
+  "build": "build_r4c_tapesounds",
+  "sources": [
+    "examples/tapesounds/tapesounds.cpp",
+    "examples/tapesounds/save_mod.cpp",
+    "examples/tapesounds/tapesounds_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 7,
+    "frame": "ts_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "ts_input",
+    "folders": [
+      {
+        "name": "tapesounds",
+        "place": "tapesounds",
+        "shown": false
+      }
+    ],
+    "asks": [
+      {
+        "kind": "keeps",
+        "name": "tapesounds",
+        "changed": "ts_changed",
+        "keys": [
+          {
+            "name": "tapesounds_id",
+            "files": [
+              "tape"
+            ]
+          },
+          {
+            "name": "tapesounds_s",
+            "files": [
+              "synth",
+              "drum"
+            ]
+          },
+          {
+            "name": "save_mod",
+            "files": [
+              "tape"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "notes",
+        "name": "tapesounds",
+        "note": "ts_note"
+      },
+      {
+        "kind": "memory",
+        "name": "tapesounds",
+        "bytes": 262144,
+        "align": 4
+      },
+      {
+        "kind": "options",
+        "name": "tapesounds",
+        "changed": null,
+        "open": null,
+        "options": [
+          {
+            "name": "SOUNDS PER TAPE",
+            "choices": null,
+            "first": true,
+            "category": "packs"
+          },
+          {
+            "name": "MIXER PER TAPE",
+            "choices": null,
+            "first": true,
+            "category": "packs"
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

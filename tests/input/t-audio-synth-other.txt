@@ -1,0 +1,71 @@
+9000 press 2
+12000 down 13
+12150 up 13
+12300 down 13
+12450 up 13
+12600 down 13
+12750 up 13
+12900 down 13
+13050 up 13
+13200 down 13
+13350 up 13
+13500 down 13
+13650 up 13
+13800 down 13
+13950 up 13
+14100 down 13
+14250 up 13
+14400 down 13
+14550 up 13
+14700 down 13
+14850 up 13
+26000 down 38
+26100 press 4
+26200 up 38
+27500 turn 1 -8
+29000 press 55
+when "t623cee94's sounds saved" +300 press 2
+when "t623cee94's sounds saved" +800 down 13
+when "t623cee94's sounds saved" +950 up 13
+when "t623cee94's sounds saved" +1100 down 13
+when "t623cee94's sounds saved" +1250 up 13
+when "t623cee94's sounds saved" +1400 down 13
+when "t623cee94's sounds saved" +1550 up 13
+when "t623cee94's sounds saved" +1700 down 13
+when "t623cee94's sounds saved" +1850 up 13
+when "t623cee94's sounds saved" +2000 down 13
+when "t623cee94's sounds saved" +2150 up 13
+when "t623cee94's sounds saved" +2300 down 13
+when "t623cee94's sounds saved" +2450 up 13
+when "t623cee94's sounds saved" +2600 down 13
+when "t623cee94's sounds saved" +2750 up 13
+when "t623cee94's sounds saved" +2900 down 13
+when "t623cee94's sounds saved" +3050 up 13
+when "t34349ce6's sounds are on the slots" +2000 down 13
+when "t34349ce6's sounds are on the slots" +2150 up 13
+when "t34349ce6's sounds are on the slots" +2300 down 13
+when "t34349ce6's sounds are on the slots" +2450 up 13
+when "t34349ce6's sounds are on the slots" +2600 down 13
+when "t34349ce6's sounds are on the slots" +2750 up 13
+when "t34349ce6's sounds are on the slots" +2900 down 13
+when "t34349ce6's sounds are on the slots" +3050 up 13
+when "t34349ce6's sounds are on the slots" +3200 down 13
+when "t34349ce6's sounds are on the slots" +3350 up 13
+when "t34349ce6's sounds are on the slots" +3500 down 13
+when "t34349ce6's sounds are on the slots" +3650 up 13
+when "t34349ce6's sounds are on the slots" +3800 down 13
+when "t34349ce6's sounds are on the slots" +3950 up 13
+when "t34349ce6's sounds are on the slots" +4100 down 13
+when "t34349ce6's sounds are on the slots" +4250 up 13
+when "t34349ce6's sounds are on the slots" +4400 down 13
+when "t34349ce6's sounds are on the slots" +4550 up 13
+when "t34349ce6's sounds are on the slots" +4700 down 13
+when "t34349ce6's sounds are on the slots" +4850 up 13
+when "t34349ce6's sounds are on the slots" +5000 down 13
+when "t34349ce6's sounds are on the slots" +5150 up 13
+when "t34349ce6's sounds are on the slots" +5300 down 13
+when "t34349ce6's sounds are on the slots" +5450 up 13
+when "t34349ce6's sounds are on the slots" +5600 down 13
+when "t34349ce6's sounds are on the slots" +5750 up 13
+when "t34349ce6's sounds are on the slots" +5900 down 13
+when "t34349ce6's sounds are on the slots" +6050 up 13

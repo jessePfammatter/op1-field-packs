@@ -1,0 +1,16 @@
+# quantize v2: the play day tape (loop on), T4 (drums), lift, tape held + split; shots of the popup while it works
+# and after; then the drop.
+8000 press 4
+8800 press 9
+11000 press 10
+14000 down 4
+14200 press 12
+14400 up 4
+14700 shot 01-working
+15400 shot 02-working
+16200 shot 03-working
+17200 shot 04-working
+18400 shot 05-after
+19400 shot 06-after
+21000 press 11
+24000 shot 07-dropped

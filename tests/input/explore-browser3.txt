@@ -1,0 +1,10 @@
+9500 down 38
+9600 press 4
+9700 up 38
+11000 turn 3 -2
+11300 turn 3 -2
+12000 shot 01-turn3-up
+12500 turn 3 2
+13500 shot 02-turn3-down
+14000 turn 1 2
+15000 shot 03-turn1

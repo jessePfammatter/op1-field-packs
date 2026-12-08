@@ -1,0 +1,44 @@
+{
+  "about": "quantize: lift one tape track, hold the tape key and press split, and the hits in what was lifted move toward the tape's grid by the Strength in the settings, on its Grid; drop puts the quantized audio back. Drums and percussion. Needs the base.",
+  "name": "quantize",
+  "version": 2,
+  "interface": 1,
+  "build": "build_r4c_quantize",
+  "sources": [
+    "examples/quantize/quantize.cpp",
+    "examples/quantize/quantize_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 7,
+    "frame": "qz_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "qz_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "memory",
+        "name": "quantize",
+        "bytes": 2097152,
+        "align": 32
+      },
+      {
+        "kind": "options",
+        "name": "quantize",
+        "changed": null,
+        "options": [
+          {"name": "Strength", "low": 0, "high": 100, "first": 100},
+          {"name": "Grid", "choices": ["1/8", "1/16", "1/32", "1/8T", "1/16T"], "first": 1}
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

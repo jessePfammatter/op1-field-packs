@@ -1,0 +1,8 @@
+# built things
+*.pack
+build/
+quantize/qcore_test
+__pycache__/
+.DS_Store
+# made from Teenage Engineering's own pictures on your unit (quantize/popup_art.py): not ours to share
+quantize/popup_art.h

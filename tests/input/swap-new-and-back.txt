@@ -1,0 +1,12 @@
+# The freeze's steps, part 1: a new tape (the pack adopts the slots' sounds), then the browser again.
+9500 down 38
+9600 press 4
+9700 up 38
+11000 shot 01-browser
+11500 press 56
+13000 shot 02-after-new
+25000 shot 03-later
+when "has no sounds saved" +6000 down 38
+when "has no sounds saved" +6100 press 4
+when "has no sounds saved" +6200 up 38
+40000 shot 04-browser-again

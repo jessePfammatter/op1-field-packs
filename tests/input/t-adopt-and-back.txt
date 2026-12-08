@@ -1,0 +1,16 @@
+26000 down 38
+26100 press 4
+26200 up 38
+27500 turn 1 8
+29000 press 55
+when "sounds saved; they are" +8000 down 38
+when "sounds saved; they are" +8100 press 4
+when "sounds saved; they are" +8200 up 38
+when "sounds saved; they are" +9500 turn 1 -8
+when "sounds saved; they are" +11000 press 55
+87000 press 3
+89000 shot p1-drum
+91000 press 2
+93000 shot p2-synth
+95000 press 4
+97000 shot p3-tape

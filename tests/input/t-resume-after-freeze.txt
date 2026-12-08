@@ -1,0 +1,6 @@
+50000 press 3
+52000 shot p1-drum
+54000 press 2
+56000 shot p2-synth
+58000 press 4
+60000 shot p3-tape

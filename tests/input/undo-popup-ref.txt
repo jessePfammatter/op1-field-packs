@@ -1,0 +1,10 @@
+# reference: TE's own undo popup over the tape screen (lift, then tape held + left arrow)
+8000 press 4
+8800 press 9
+11000 press 10
+13000 down 4
+13200 press 36
+13500 up 4
+13700 shot 01-undo
+14100 shot 02-undo
+14600 shot 03-undo

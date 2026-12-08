@@ -1,0 +1,11 @@
+# quantize: the play day tape (loop on), T4 (drums), lift, tape held + split, wait for the quantize, drop.
+8000 press 4
+8800 press 9
+9000 shot 01-tape
+11000 press 10
+14000 down 4
+14200 press 12
+14400 up 4
+15000 shot 02-quantizing
+when "quantize: track 4, 498072 frames, grid" +1500 press 11
+40000 shot 03-dropped

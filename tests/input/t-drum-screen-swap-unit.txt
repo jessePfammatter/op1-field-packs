@@ -1,0 +1,18 @@
+26000 down 38
+26100 press 4
+26200 up 38
+27500 turn 1 -8
+29000 press 55
+when "t34349ce6's sounds are on the slots" +3000 press 3
+when "t34349ce6's sounds are on the slots" +5000 down 38
+when "t34349ce6's sounds are on the slots" +5100 press 4
+when "t34349ce6's sounds are on the slots" +5200 up 38
+when "t34349ce6's sounds are on the slots" +6500 turn 1 8
+when "t34349ce6's sounds are on the slots" +8000 press 55
+when "t34349ce6's sounds are on the slots" +8600 press 3
+97000 press 3
+99000 shot p1-drum
+101000 press 2
+103000 shot p2-synth
+105000 press 4
+107000 shot p3-tape

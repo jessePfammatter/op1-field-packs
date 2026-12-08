@@ -1,0 +1,7 @@
+# clip invert: the play day tape (loop on T2), lift, let the pack invert the clipboard, drop.
+8000 press 4
+9000 shot 01-tape
+11000 press 10
+13000 shot 02-lifted
+when "clip invert: track" +3000 press 11
+25000 shot 03-dropped
