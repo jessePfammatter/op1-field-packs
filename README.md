@@ -35,3 +35,7 @@ keeps the quantize popup's rendered art and every built pack out.
 
 `tape-sounds/save_mod.cpp` is save mod by Reverdy-Carrasco (MIT; its notice is at the top of the file), as adopted
 by open-field's "tape recall".
+
+## License
+
+MIT (see LICENSE). tape-sounds/save_mod.cpp keeps its own MIT notice (Reverdy-Carrasco).
