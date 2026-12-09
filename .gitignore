@@ -9,3 +9,14 @@ quantize/popup_art.h
 # opxy-deluxe: the amp model and cab response are trained on/taken from TONE3000 captures (personal use): local only
 opxy-deluxe/extension/dweights.h
 opxy-deluxe/*.v[0-9]
+# model-tools: your TONE3000 downloads and everything made from them stay local (model-tools/README.md)
+model-tools/.venv/
+model-tools/NeuralAmpModelerCore/
+model-tools/render
+model-tools/downloads/
+model-tools/work/
+*.nam
+*.pt
+*.npz
+dweights.h
+damp.s
