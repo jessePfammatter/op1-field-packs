@@ -1,5 +1,14 @@
 # deluxe for the OP-XY
 
+<p>
+  <a href="https://ko-fi.com/notatwork">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../pictures/coffee-dark.svg">
+      <img src="../pictures/coffee-light.svg" alt="Buy me a coffee on Ko-fi" width="264">
+    </picture>
+  </a>
+</p>
+
 A '66 Deluxe Reverb amp, cab and spring on the OP-XY's line input, as an [Open-XY](https://github.com/etcetc000/open-xy)
 live input processor. It is the OP-1 Field deluxe pack's sound, ported unchanged: the same integer arithmetic, sample
 for sample, checked by `tools/equiv.cpp`.
@@ -46,3 +55,11 @@ Then copy `<dir>/candidate` to the unit in file-transfer mode (`sdk.py device pu
 clang++ -std=c++11 -O2 -I ../open-xy/sdk/include -DREF_CORE='"<deluxe pack source>/dcore.h"' tools/equiv.cpp -o equiv
 ./equiv di.raw
 ```
+
+## Disclaimer
+
+This is an unofficial, hobby pack. It is not made, endorsed or supported by Teenage Engineering, and OP-XY is their
+trademark. Installing it means writing a custom OS build to your unit with Open-XY, at your own risk: the unit may
+stop working until restored, lose data or lose warranty cover. Back up your projects and samples first. It is
+provided as is, with no warranty of any kind (see the repository's LICENSE). Tips on Ko-fi are optional, and buy no
+support or features.
