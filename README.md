@@ -1,5 +1,14 @@
 # OP-1 Field packs
 
+<p>
+  <a href="https://ko-fi.com/notatwork">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="pictures/coffee-dark.svg">
+      <img src="pictures/coffee-light.svg" alt="Buy me a coffee on Ko-fi" width="264">
+    </picture>
+  </a>
+</p>
+
 Two packs for the [open-field](https://github.com/LaP0573/open-field) loader on the OP-1 Field, OS 1.7.3 (base 58):
 
 | Pack | What it does |
@@ -38,6 +47,13 @@ keeps the quantize popup's rendered art and every built pack out.
 
 `tape-sounds/save_mod.cpp` is save mod by Reverdy-Carrasco (MIT; its notice is at the top of the file), as adopted
 by open-field's "tape recall".
+
+## Disclaimer
+
+These are unofficial, hobby packs. They are not made, endorsed or supported by Teenage Engineering, and OP-1 Field
+and OP-XY are their trademarks. Loading custom code onto your unit is at your own risk: it may stop working until
+reset, lose data or affect your warranty. Back up your tapes and projects first. Everything here is provided as is,
+with no warranty of any kind (see LICENSE). Tips on Ko-fi are optional, and buy no support or features.
 
 ## License
 
