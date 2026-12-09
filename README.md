@@ -7,6 +7,9 @@ Two packs for the [open-field](https://github.com/LaP0573/open-field) loader on 
 | [tape sounds](tape-sounds/) | Each tape keeps its own eight synth and eight drum sounds, and (optionally) its own mixer. |
 | [quantize](quantize/) | Lift a drum part off the tape, hold tape + split, and its hits are moved onto the song's grid. |
 
+And one for the OP-XY: [opxy-deluxe](opxy-deluxe/), an amp, cab and spring on the line input, for
+[Open-XY](https://github.com/etcetc000/open-xy). Its trained model stays out of the repository (see its README).
+
 `tests/` holds the emulator scripts both packs were tested with ([op1emu](https://github.com/atticusmas/op1emu)).
 
 ## Building

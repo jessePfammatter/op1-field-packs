@@ -1,0 +1,9 @@
+{
+  "id": "deluxe",
+  "name": "Deluxe",
+  "description": "A '66 Deluxe Reverb amp, cab and spring on the guitar input (Aux 5). Hold Shift on Aux 5 for its knobs.",
+  "note": "Personal build only: the amp model is trained on TONE3000 captures (personal use).",
+  "claims": [],
+  "actions": [],
+  "live_input": {"controls": true}
+}
