@@ -1,0 +1,85 @@
+{
+  "about": "tubes: an amp's tubes in the unit's own lists of effects, for the AMP engine's T3 (guitar, line in, AMP, tubes). Volume 0 to 10 (3 to 10 drives a small network trained on a real tube combo; under 3, cleaner and quieter); treble, bass and a spring; a cab. The page: four old tubes that glow with the drive against breakup, in a circuit that runs into the word tubes. It stands on the unit's spring: a sound saved with it keeps spring's name and four knobs, switched off, and plays dry on a unit without the pack. Hold shift and turn the knobs for the amp's tremolo (speed, intensity), a bright switch and rectifier sag, kept with the sound. Mono. Needs the base.",
+  "name": "tubes",
+  "version": 1,
+  "interface": 1,
+  "build": "build_r6e_tubes",
+  "sources": [
+    "examples/deluxe/deluxe.cpp",
+    "examples/deluxe/damp.s",
+    "examples/deluxe/tubes_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "tubes_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "tubes_input",
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "tubes",
+        "rides": "spring",
+        "mono": true,
+        "tails": false,
+        "wagons": true,
+        "wagon": "tubes_wagon",
+        "cycles": 84000,
+        "state_bytes": 4608,
+        "state_align": 4,
+        "process": "tubes_process",
+        "reset": "tubes_reset",
+        "shown": "tubes_shown",
+        "params": [
+          {
+            "name": "volume",
+            "low": 0,
+            "high": 100,
+            "start": 40
+          },
+          {
+            "name": "treble",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "bass",
+            "low": 0,
+            "high": 100,
+            "start": 50
+          },
+          {
+            "name": "reverb",
+            "low": 0,
+            "high": 100,
+            "start": 30
+          }
+        ]
+      },
+      {
+        "kind": "keeps",
+        "name": "tubes",
+        "changed": "tubes_changed",
+        "keys": [
+          {
+            "name": "tubes_more",
+            "files": [
+              "synth",
+              "drum",
+              "master"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}

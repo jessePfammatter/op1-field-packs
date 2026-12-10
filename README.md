@@ -9,12 +9,13 @@
   </a>
 </p>
 
-Two packs for the [open-field](https://github.com/LaP0573/open-field) loader on the OP-1 Field, OS 1.7.3 (base 58):
+Three packs for the [open-field](https://github.com/LaP0573/open-field) loader on the OP-1 Field, OS 1.7.3 (base 58):
 
 | Pack | What it does |
 | --- | --- |
 | [tape sounds](tape-sounds/) | Each tape keeps its own eight synth and eight drum sounds, and (optionally) its own mixer. |
 | [quantize](quantize/) | Lift a drum part off the tape, hold tape + split, and its hits are moved onto the song's grid. |
+| [tubes](tubes/) | A '65/'66 Deluxe Reverb amp, cab and spring for the AMP engine, with its own page of glowing tubes. Its model comes from MaestrodiMusica's captures, shared with his permission. |
 
 And one for the OP-XY: [opxy-deluxe](opxy-deluxe/), an amp, cab and spring on the line input, for
 [Open-XY](https://github.com/etcetc000/open-xy). Its trained model stays out of the repository (see its README).

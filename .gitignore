@@ -20,3 +20,23 @@ model-tools/work/
 *.npz
 dweights.h
 damp.s
+# tubes: the model and cab response are shared with MaestrodiMusica's permission (tubes/README.md), so they and the
+# built pack are kept here; the folder's working files and backups stay local
+tubes/*
+!tubes/README.md
+!tubes/recipe.json
+!tubes/deluxe.cpp
+!tubes/dcore.h
+!tubes/dweights.h
+!tubes/damp.s
+!tubes/tart.h
+!tubes/tart_masks.h
+!tubes/tubes_card.s
+!tubes/tubes_wagon.h
+!tubes/tubes_gen.py
+!tubes/tubes_wagon_gen.py
+!tubes/dcore_test.cpp
+!tubes/render.py
+!tubes/tubes.pack
+!tubes/fonts/
+!tubes/pictures/
