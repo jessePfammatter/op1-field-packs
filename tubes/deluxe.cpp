@@ -52,6 +52,10 @@ static volatile int lamp[PLACES];          // each place's tremolo lamp, 0 to 32
 enum { WARM_BLOCKS = 2980, WARM_QUIET = 2235 };
 static volatile u32 warm_blocks[PLACES];   // each place's blocks since its warm-up began, to WARM_BLOCKS (audio thread)
 static volatile u32 cold_asked[PLACES];    // set by the page while the place shows switched off: start cold again
+extern "C" const Op1fCard op1f_card_tubes OP1F_NAMED("op1f_card_tubes");
+// The unit's settings, PACKS, TUBES, TUBE WARM UP (12/11): on (from the start) as above; off, a place plays at once and
+// its tubes show warm. Below 0 (no such option) is taken as on. A one-byte read, safe on either thread.
+static inline bool warm_up_on() { return op1f_option(&op1f_card_tubes, 0u) != 0; }
 static inline int warm_gain(u32 b) {       // Q15: 0 while quiet, then (t/745)^2
     if (b <= (u32)WARM_QUIET) return 0;
     int x = (int)(b - (u32)WARM_QUIET) * 44;                       // 745 blocks to about 32,767
@@ -64,7 +68,6 @@ static inline unsigned more_at(unsigned place) {
 }
 static_assert(sizeof(DState) <= 4608, "DState must fit the working memory recipe.json asks for (state_bytes)");
 
-extern "C" const Op1fCard op1f_card_tubes OP1F_NAMED("op1f_card_tubes");
 static const char LOG_FILE[] = "op1f/tubes.cpp";
 
 // ---------------------------------------------------------------- the sound, on the audio thread
@@ -102,6 +105,7 @@ extern "C" void tubes_process(const Op1fEffectBlock* now) {
         lamp[p] = ((const DState*)now->state)->trem_light;
         u32 b = warm_blocks[p];
         if (now->fresh || cold_asked[p]) { b = 0; cold_asked[p] = 0; }
+        if (!warm_up_on()) b = (u32)WARM_BLOCKS;                     // warm-up switched off: warm at once
         if (b < (u32)WARM_BLOCKS) {                                  // warming: the block faded from b's gain to b + 1's
             const int g0 = warm_gain(b), g1 = warm_gain(b + 1u);
             int* io = now->left;
@@ -377,6 +381,7 @@ static void paint(void* canvas, u32 where, u32 how, bool shift) {
     int warmth = -1;
     if (where < (u32)PLACES) {
         if (off) { cold_asked[where] = 1u; warm_blocks[where] = 0u; warmth = 0; }
+        else if (!warm_up_on()) warmth = 256;
         else { const u32 b = warm_blocks[where]; warmth = b >= (u32)WARM_BLOCKS ? 256 : (int)((b * 22u) >> 8); }
     }
     tart::paint(canvas, values, more_values, shift && where < 32u, off, loud, heat, off ? -1 : page.turned,

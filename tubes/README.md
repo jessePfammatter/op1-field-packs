@@ -1,4 +1,4 @@
-# tubes (version 2)
+# tubes (version 3)
 
 <p>
   <a href="https://ko-fi.com/notatwork">
@@ -31,7 +31,8 @@ sound. Switched off, it dims under the FX OFF pop-up.
 
 Like a real amp, it warms up: picked, switched on, or started fresh (a sound loaded, a slot switched, the unit
 started), it is silent for about three seconds while the heaters glow, then the sound comes in as the tubes start to
-work.
+work. To play at once instead, switch off **TUBE WARM UP** in the unit's settings (shift + COM, then T1), under
+PACKS, TUBES.
 
 tubes stands in for the unit's `spring` effect: a sound saved with tubes keeps spring's name and knobs, switched off,
 so on a unit without the pack it plays dry. Mono. Needs the open-field base.
@@ -47,6 +48,8 @@ so on a unit without the pack it plays dry. Mono. Needs the open-field base.
 
 ## Versions
 
+- **3**: a faint pulse in silence with the tremolo up is gone (the spring reverb's return settled on a tiny offset,
+  which the tremolo turned into a tick); the TUBE WARM UP switch under PACKS, TUBES.
 - **2**: the warm-up, with the page's glow and the sound on one count.
 - **1**: the first release.
 

@@ -24,7 +24,7 @@ op1f_card_tubes_level:
 .global op1f_card_tubes
 .type op1f_card_tubes, STT_OBJECT
 op1f_card_tubes:
-    .long 0x44524143, 64, 10, 2
+    .long 0x44524143, 64, 10, 3
     .ascii "tubes"
     .fill 11, 1, 0
     .long tubes_frame
@@ -34,13 +34,14 @@ op1f_card_tubes:
     .long 0
     .long 0
     .long op1f_card_tubes_asks
-    .long 2
+    .long 3
 .size op1f_card_tubes, .-op1f_card_tubes
 .global op1f_card_tubes_asks
 .type op1f_card_tubes_asks, STT_OBJECT
 op1f_card_tubes_asks:
     .long 7, 188, op1f_card_tubes_ask_0
     .long 6, 324, op1f_card_tubes_ask_1
+    .long 10, 708, op1f_card_tubes_ask_2
 .size op1f_card_tubes_asks, .-op1f_card_tubes_asks
 .global op1f_card_tubes_ask_0
 .type op1f_card_tubes_ask_0, STT_OBJECT
@@ -96,3 +97,26 @@ op1f_card_tubes_ask_1:
     .long 11
     .fill 252, 1, 0
 .size op1f_card_tubes_ask_1, .-op1f_card_tubes_ask_1
+.global op1f_card_tubes_ask_2
+.type op1f_card_tubes_ask_2, STT_OBJECT
+op1f_card_tubes_ask_2:
+    .long 708
+    .ascii "tubes"
+    .fill 11, 1, 0
+    .long 0
+    .long 0
+    .long 0
+    .long 1
+    .ascii "TUBE WARM UP"
+    .fill 4, 1, 0
+    .long 66048
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 588, 1, 0
+.size op1f_card_tubes_ask_2, .-op1f_card_tubes_ask_2

@@ -57,6 +57,7 @@ struct DState {
     short line_a[LINE_A], line_b[LINE_B];      // the spring's two delays
     du32 at_a, at_b;
     int loop_a, loop_b;                        // the low-pass in each loop
+    int sp_dc;                                 // the return's mean, times 1,024 (12/11)
     int dc_x1, dc_y1;                          // the DC blocker after the amp (its output transformer)
     du32 warm;                                 // frames since a fresh start, to 1024: the amp fades in
     int lim_env, lim_g;                        // the input limiter: its peak envelope (int16 units) and last gain (Q15)
@@ -187,7 +188,13 @@ static inline int dspring(DState* s, int x) {
     s->line_b[s->at_b] = (short)dsat16(v + ((s->loop_b * DFB_B) >> 15));
     s->at_a = s->at_a + 1 == (du32)LINE_A ? 0 : s->at_a + 1;
     s->at_b = s->at_b + 1 == (du32)LINE_B ? 0 : s->at_b + 1;
-    return (a + bb) >> 1;
+    // (12/11) the return's DC taken out: the loops' and allpasses' rounding down settles on a small constant even in
+    // silence, which the vibrato turned into a faint pulse. sp_dc follows the return's mean over about 1,024 frames
+    // (a 3.4 Hz high-pass): adding the whole difference each frame, its mean is the return's own, so none is left.
+    const int r = (a + bb) >> 1;
+    const int m = s->sp_dc >> 10;
+    s->sp_dc += r - m;
+    return r - m;
 }
 
 // A limiter, a block of n = 1 << shift frames at a time: its envelope rises at once to the block's peak and falls back
