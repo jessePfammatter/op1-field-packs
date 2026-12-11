@@ -44,6 +44,20 @@ enum { PLACES = 96, MORE_KNOWN = (int)(1u << 31) };
 static const unsigned MORE_START = 40u;   // speed 4.0, depth 0, bright off, sag 0: the sound as it was
 static volatile unsigned more[PLACES];
 static volatile int lamp[PLACES];          // each place's tremolo lamp, 0 to 32767, from the last block it played
+// The amp's warm-up (12/11, Jesse: "in a real amp there wouldn't be sound and then the sound ramps up as the tubes warm
+// up"). After a fresh start (picked, a sound loaded, a slot switched, boot) or being switched on, a place is silent
+// while its heaters warm, then its sound comes in as the cathodes start to pass current: 2,980 blocks of 64 frames
+// (4.3 s, the page's WARM_FRAMES at 60 a second), silent for the first three quarters (3.2 s), then in over the last
+// (1.1 s), slow at first. The page draws its glow from the same count, so light and sound come up together.
+enum { WARM_BLOCKS = 2980, WARM_QUIET = 2235 };
+static volatile u32 warm_blocks[PLACES];   // each place's blocks since its warm-up began, to WARM_BLOCKS (audio thread)
+static volatile u32 cold_asked[PLACES];    // set by the page while the place shows switched off: start cold again
+static inline int warm_gain(u32 b) {       // Q15: 0 while quiet, then (t/745)^2
+    if (b <= (u32)WARM_QUIET) return 0;
+    int x = (int)(b - (u32)WARM_QUIET) * 44;                       // 745 blocks to about 32,767
+    if (x > 32767) x = 32767;
+    return (x * x) >> 15;
+}
 static inline unsigned more_at(unsigned place) {
     unsigned m = place < (unsigned)PLACES ? more[place] : 0u;
     return (m & (unsigned)MORE_KNOWN) ? m : MORE_START;
@@ -83,7 +97,22 @@ extern "C" void tubes_process(const Op1fEffectBlock* now) {
 #else
     dblock((DState*)now->state, now->left, &dv, now->fresh);
 #endif
-    if (now->place < (u32)PLACES) lamp[now->place] = ((const DState*)now->state)->trem_light;
+    if (now->place < (u32)PLACES) {
+        const u32 p = now->place;
+        lamp[p] = ((const DState*)now->state)->trem_light;
+        u32 b = warm_blocks[p];
+        if (now->fresh || cold_asked[p]) { b = 0; cold_asked[p] = 0; }
+        if (b < (u32)WARM_BLOCKS) {                                  // warming: the block faded from b's gain to b + 1's
+            const int g0 = warm_gain(b), g1 = warm_gain(b + 1u);
+            int* io = now->left;
+            for (u32 i = 0; i < (u32)DFRAMES; ++i) {
+                const int g = g0 + (((g1 - g0) * (int)i) >> 6);
+                io[i] = ((io[i] >> 16) * g) << 1;
+            }
+            ++b;
+        }
+        warm_blocks[p] = b;
+    }
     // The loudness meter: the output's peak over every fourth frame, for the page (read and cleared by the frame function).
     const int* io = now->left;
     u32 peak = meter;
@@ -344,8 +373,14 @@ static void paint(void* canvas, u32 where, u32 how, bool shift) {
     int more_values[4] = { (int)(m & 255u), (int)((m >> 8) & 255u), (int)((m >> 16) & 1u) * 100, (int)((m >> 24) & 127u) };
     const int depth = more_values[1];
     const int light = where < (u32)PLACES && depth > 0 ? lamp[where] : 0;
+    // the heaters' warmth from the sound's own count (a place past PLACES keeps the page's own)
+    int warmth = -1;
+    if (where < (u32)PLACES) {
+        if (off) { cold_asked[where] = 1u; warm_blocks[where] = 0u; warmth = 0; }
+        else { const u32 b = warm_blocks[where]; warmth = b >= (u32)WARM_BLOCKS ? 256 : (int)((b * 22u) >> 8); }
+    }
     tart::paint(canvas, values, more_values, shift && where < 32u, off, loud, heat, off ? -1 : page.turned,
-                off ? 0 : (light * depth * 41) >> 12, off ? 0 : log16(peak));
+                off ? 0 : (light * depth * 41) >> 12, off ? 0 : log16(peak), warmth);
 }
 
 extern "C" void tubes_frame(const Op1fFrame* now) OP1F_NAMED("tubes_frame");

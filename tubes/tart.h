@@ -295,10 +295,13 @@ static inline void neon(void* canvas, int light) {
 // 7, -1 for none (its label lit, a pot of the four in the circuit lit, and its value shown large; bright's none);
 // `light`: the tremolo lamp, 0 to 32767; `level`: the output's peak this frame for the cone.
 static inline void paint(void* canvas, const int* values, const int* more, bool shift, bool off, int loud, int heat,
-                         int turned, int light, int level) {
-    if (warm < 0) warm = off ? 0 : WARM_FRAMES;                // first seen on: already warm; switched on later: warming
-    if (off) warm = 0;
-    else if (warm < WARM_FRAMES) ++warm;
+                         int turned, int light, int level, int warmth = -1) {
+    if (warmth >= 0) warm = off ? 0 : warmth > WARM_FRAMES ? WARM_FRAMES : warmth;   // the sound's own warm-up (12/11)
+    else {
+        if (warm < 0) warm = off ? 0 : WARM_FRAMES;            // first seen on: already warm; switched on later: warming
+        if (off) warm = 0;
+        else if (warm < WARM_FRAMES) ++warm;
+    }
     const int as = off ? 1 : warm < WARM_FRAMES ? 2 : 0;
     if (kept_as != as) {
         still(canvas, off);

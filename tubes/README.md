@@ -1,4 +1,4 @@
-# tubes (version 1)
+# tubes (version 2)
 
 <p>
   <a href="https://ko-fi.com/notatwork">
@@ -29,6 +29,10 @@ Fender's "Vibrato"), **bright** (right on, left off) and **sag** (the rectifier'
 The page shows the amp's nine tubes glowing with the drive, the circuit under them, and the speaker moving with the
 sound. Switched off, it dims under the FX OFF pop-up.
 
+Like a real amp, it warms up: picked, switched on, or started fresh (a sound loaded, a slot switched, the unit
+started), it is silent for about three seconds while the heaters glow, then the sound comes in as the tubes start to
+work.
+
 tubes stands in for the unit's `spring` effect: a sound saved with tubes keeps spring's name and knobs, switched off,
 so on a unit without the pack it plays dry. Mono. Needs the open-field base.
 
@@ -40,6 +44,11 @@ so on a unit without the pack it plays dry. Mono. Needs the open-field base.
   `damp.s`).
 - **The speaker** is a 192-tap excerpt of his '66 Deluxe Reverb cabinet impulse response (Jensen C12N).
 - Treble and bass are simple shelves, and the spring is its own.
+
+## Versions
+
+- **2**: the warm-up, with the page's glow and the sound on one count.
+- **1**: the first release.
 
 ## Credits
 

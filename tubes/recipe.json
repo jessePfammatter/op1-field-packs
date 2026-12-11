@@ -1,7 +1,7 @@
 {
   "about": "tubes: an amp's tubes in the unit's own lists of effects, for the AMP engine's T3 (guitar, line in, AMP, tubes). Volume 0 to 10 (3 to 10 drives a small network trained on a real tube combo; under 3, cleaner and quieter); treble, bass and a spring; a cab. The page: four old tubes that glow with the drive against breakup, in a circuit that runs into the word tubes. It stands on the unit's spring: a sound saved with it keeps spring's name and four knobs, switched off, and plays dry on a unit without the pack. Hold shift and turn the knobs for the amp's tremolo (speed, intensity), a bright switch and rectifier sag, kept with the sound. Mono. Needs the base.",
   "name": "tubes",
-  "version": 1,
+  "version": 2,
   "interface": 1,
   "build": "build_r6e_tubes",
   "sources": [

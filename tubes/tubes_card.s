@@ -24,7 +24,7 @@ op1f_card_tubes_level:
 .global op1f_card_tubes
 .type op1f_card_tubes, STT_OBJECT
 op1f_card_tubes:
-    .long 0x44524143, 64, 10, 1
+    .long 0x44524143, 64, 10, 2
     .ascii "tubes"
     .fill 11, 1, 0
     .long tubes_frame
