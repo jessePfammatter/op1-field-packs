@@ -9,12 +9,11 @@
   </a>
 </p>
 
-Three packs for the [open-field](https://github.com/LaP0573/open-field) loader on the OP-1 Field, OS 1.7.3 (base 58):
+Two packs for the [open-field](https://github.com/LaP0573/open-field) loader on the OP-1 Field, OS 1.7.3 (base 58):
 
 | Pack | What it does |
 | --- | --- |
-| [tape sounds](tape-sounds/) | Each tape keeps its own eight synth and eight drum sounds, and (optionally) its own mixer. |
-| [quantize](quantize/) | Lift a drum part off the tape, hold tape + split, and its hits are moved onto the song's grid. |
+| [tape sounds](tape-sounds/) | Tape utilities in one pack, each with its own switch: each tape keeps its own sounds and mixer; quantize a lifted drum part onto the grid (tape + split); and threshold recording, where sound on the input starts the take. |
 | [tubes](tubes/) | A '65/'66 Deluxe Reverb amp, cab and spring for the AMP engine, with its own page of glowing tubes. Its model comes from MaestrodiMusica's captures, shared with his permission. |
 
 And one for the OP-XY: [opxy-deluxe](opxy-deluxe/), an amp, cab and spring on the line input, for
@@ -27,14 +26,15 @@ And one for the OP-XY: [opxy-deluxe](opxy-deluxe/), an amp, cab and spring on th
 Each pack is an open-field example. Link its folder into an open-field checkout and build it with open-field's own tool:
 
 ```
-ln -s "$PWD/quantize" ../open-field/examples/quantize
+ln -s "$PWD/tape-sounds" ../open-field/examples/tapesounds
 cd ../open-field
-python3 tools/pack_build.py card   --recipe examples/quantize/recipe.json --out examples/quantize/quantize_card.s
-python3 tools/pack_build.py build3 --recipe examples/quantize/recipe.json --profile profiles/op1f-1.7.3.json --out out/quantize.pack
+python3 tools/pack_build.py card   --recipe examples/tapesounds/recipe.json --out examples/tapesounds/tapesounds_card.s
+python3 tools/pack_build.py build3 --recipe examples/tapesounds/recipe.json --profile profiles/op1f-1.7.3.json --out out/tapesounds.pack
 ```
 
-`pack_build` refuses to overwrite an existing `out/*.pack`: remove the old one first. The quantize pack also needs
-`quantize/popup_art.h`, made from the unit's own pictures (see [quantize/README.md](quantize/README.md)).
+`pack_build` refuses to overwrite an existing `out/*.pack`: remove the old one first. Tape sounds also needs
+`tape-sounds/quantize/popup_art.h`, made from the unit's own pictures (see
+[tape-sounds/quantize/README.md](tape-sounds/quantize/README.md)).
 
 ## Installing
 

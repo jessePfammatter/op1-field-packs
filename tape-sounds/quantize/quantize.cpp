@@ -1,5 +1,11 @@
 // quantize: lift a tape section, quantize it, drop it back. Drums and percussion.
 //
+// Tape sounds 9: this was the quantize pack (version 2); it is now a part of tape sounds, compiled on its own as
+// save_mod.cpp is, and meets tapesounds.cpp through qz_part_frame and qz_part_input. What it does is unchanged. Its
+// settings are the card's options QUANTIZE (the part's switch), STRENGTH and GRID, under PACKS > TAPE SOUNDS; its
+// working memory is the card's fifth ask. With QUANTIZE off, tape + split is the unit's own again (a quantize under
+// way when it is switched off still ends).
+//
 // On the tape screen: lift one track as usual (lift, or a loop's lift), then hold the tape key and press split. The
 // pack finds the hits in what was lifted and moves each toward its nearest grid line by the Strength in the settings
 // (0 to 100 %; at 0 nothing changes), on the Grid in the settings (1/8, 1/16, 1/32, 1/8T, 1/16T) at the tape's tempo.
@@ -35,7 +41,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern "C" const Op1fCard op1f_card_quantize OP1F_NAMED("op1f_card_quantize");
+extern "C" const Op1fCard op1f_card_tape_sounds OP1F_NAMED("op1f_card_tape_sounds");
+#define QCARD (&op1f_card_tape_sounds)
 
 typedef i32 (*OpenPartitionFn)(const char* name);
 typedef i32 (*PartitionIoFn)(i32 handle, u32 byte_offset, u32 length, void* buffer);
@@ -64,7 +71,7 @@ typedef void (*VoidFn)();
 static const char LOG_FILE[] = "packs/quantize.cpp";
 enum { FRAME_LEVEL_4 = 40, INPUT_LEVEL_4 = 40, NAME_STRIDE = 24, QUIET_FRAMES = 3, LOG_MOST = 80,
        SHOW_MS = 2000, KEY_TAPE = 4, KEY_LIFT = 10, KEY_DROP = 11, KEY_SPLIT = 12, MODE_TAPE = 2,
-       ASK_MEMORY = 0, OPTION_STRENGTH = 0, OPTION_GRID = 1, MOST_FRAMES = 16 * 1024 * 1024 - 1, HOPS = 262144,
+       ASK_MEMORY = 4, OPTION_QUANTIZE = 2, OPTION_STRENGTH = 3, OPTION_GRID = 4, MOST_FRAMES = 16 * 1024 * 1024 - 1, HOPS = 262144,
        HITS = 16384 };
 
 static const u32 GRID_N[5] = {8, 16, 32, 12, 24};
@@ -105,6 +112,9 @@ static inline u32 cycles() {
     return c;
 }
 enum { WORK_CYCLES = 400000 * 12 };
+
+// QUANTIZE: on unless the base says off (below 0, no such option, is taken as on). A single-byte read: any thread.
+static int qz_on() { return op1f_option(QCARD, (unsigned)OPTION_QUANTIZE) != 0; }
 
 static int te_idle() { return CLIPS_STATE == 0 && RING_READ == RING_WRITE && RING_AT_WORK == 0; }
 
@@ -280,7 +290,7 @@ static void start(Work* w, u32 ms) {
     if ((u32)n > (u32)MOST_FRAMES || (u32)n > (u32)HOPS * qc::HOP) { show("TOO LONG TO", "QUANTIZE", ms); return; }
     u32 bpm = bpm_q4();
     if (bpm < 40u * 16u || bpm > 240u * 16u) { show("NO TEMPO", 0, ms); SAY(2, 5, "quantize: the tempo word %x is no BPM", SONG_BPM_BITS); return; }
-    i32 gi = op1f_option(&op1f_card_quantize, OPTION_GRID), si = op1f_option(&op1f_card_quantize, OPTION_STRENGTH);
+    i32 gi = op1f_option(QCARD, OPTION_GRID), si = op1f_option(QCARD, OPTION_STRENGTH);
     if (gi < 0 || gi > 4) gi = 1;
     if (si < 0 || si > 100) si = 100;
     i32 h = STOCK_OPEN_PARTITION(CLIP_NAMES + NAME_STRIDE * t);
@@ -311,17 +321,17 @@ static void start(Work* w, u32 ms) {
         t + 1, n, st.tape_grid ? st.lit_start : -1, GRID_WORD[gi], si, st.tape_grid ? "tape's" : "hits' own");
 }
 
-extern "C" void qz_frame(const Op1fFrame* now) OP1F_NAMED("qz_frame");
-extern "C" void qz_frame(const Op1fFrame* now) {
+extern "C" void qz_part_frame(const Op1fFrame* now) OP1F_NAMED("qz_part_frame");
+extern "C" void qz_part_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
-    if (!st.started) { st.started = 1; SAY(3, 1, "quantize 2: started (hold tape + split after a lift)"); }
+    if (!st.started) { st.started = 1; SAY(3, 1, "quantize (tape sounds 9): started (hold tape + split after a lift), %s", qz_on() ? "on" : "off"); }
     // TE's highlight of a lift: its range on the tape, while it copies (about a second on the unit)
     i32 ls = LIT_START, le = LIT_END, lt = LIT_TRACK;
     if (ls >= 0 && le > ls && !LIT_ALL && lt >= 0 && lt <= 3 && (ls != st.lit_start || le != st.lit_end || lt != st.lit_track)) {
         st.lit_start = ls; st.lit_end = le; st.lit_track = lt;
         st.lit_edit = last_edit;
     }
-    Work* w = (Work*)op1f_memory(&op1f_card_quantize, ASK_MEMORY);
+    Work* w = (Work*)op1f_memory(QCARD, ASK_MEMORY);
     if (asked) {
         asked = 0;
         if (st.busy) {}
@@ -350,8 +360,8 @@ extern "C" void qz_frame(const Op1fFrame* now) {
 
 // The keys: tape held + split asks for a quantize (taken: TE never sees that split); lift, drop and split are held
 // back while one runs; the tape key and lift and drop are only seen (TE gets them as ever).
-extern "C" int qz_input(const Op1fInput* e) OP1F_NAMED("qz_input");
-extern "C" int qz_input(const Op1fInput* e) {
+extern "C" int qz_part_input(const Op1fInput* e) OP1F_NAMED("qz_part_input");
+extern "C" int qz_part_input(const Op1fInput* e) {
     if (e->bytes < (u32)INPUT_LEVEL_4) return 0;
     u32 k = e->key, what = e->what;
     if (what == (u32)OP1F_TURN) return 0;
@@ -363,7 +373,7 @@ extern "C" int qz_input(const Op1fInput* e) {
     if (k != (u32)KEY_LIFT && k != (u32)KEY_DROP && k != (u32)KEY_SPLIT) return 0;
     if (what == (u32)OP1F_UP) return 0;               // an up goes where its down went, whatever this answers
     if (st.busy) { ++keys_held_back; return 1; }
-    if (k == (u32)KEY_SPLIT && tape_held && what == (u32)OP1F_DOWN && e->mode == (u32)MODE_TAPE) { asked = 1; return 1; }
+    if (k == (u32)KEY_SPLIT && tape_held && what == (u32)OP1F_DOWN && e->mode == (u32)MODE_TAPE && qz_on()) { asked = 1; return 1; }
     last_edit = k == (u32)KEY_LIFT && what == (u32)OP1F_DOWN ? EDIT_LIFT : EDIT_OTHER;
     return 0;
 }

@@ -1,0 +1,28 @@
+7000 down 38
+7100 press 44
+7400 up 38
+8600 press 6
+9600 turn 0 24
+10500 press 62
+11500 shot 01-packs
+12000 press 62
+13000 shot 02-opened
+13500 turn 1 1
+14200 shot 03-row-mixer
+14500 turn 3 4
+15200 shot 04-mixer-off
+15500 turn 0 1
+16200 shot 05-quantize
+16500 turn 1 1
+16800 turn 3 -10
+17500 shot 06-strength-90
+17800 turn 1 1
+18000 turn 3 8
+18700 shot 07-grid-1-8t
+19000 turn 0 1
+19700 shot 08-threshold
+20000 turn 1 1
+20200 turn 3 12
+20900 shot 09-level-54
+21200 press 6
+22200 shot 10-back

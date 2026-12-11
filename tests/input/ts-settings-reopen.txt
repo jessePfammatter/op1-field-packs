@@ -1,0 +1,15 @@
+7000 down 38
+7100 press 44
+7400 up 38
+8600 press 6
+9600 turn 0 24
+10500 press 62
+11200 turn 0 2
+11800 shot 01-threshold
+12000 press 6
+12600 shot 02-back
+13000 press 62
+13800 shot 03-reopened-at-top
+14200 turn 2 5
+14400 press 4
+15400 shot 04-tape-key

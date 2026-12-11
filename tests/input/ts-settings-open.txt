@@ -1,0 +1,9 @@
+7000 down 38
+7100 press 44
+7400 up 38
+8600 press 6
+9600 turn 0 24
+10500 press 62
+11500 shot 01-packs
+12000 press 62
+12500 shot 02-opened

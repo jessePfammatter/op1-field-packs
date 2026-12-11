@@ -1,11 +1,11 @@
 # built things
 *.pack
 build/
-quantize/qcore_test
+tape-sounds/quantize/qcore_test
 __pycache__/
 .DS_Store
-# made from Teenage Engineering's own pictures on your unit (quantize/popup_art.py): not ours to share
-quantize/popup_art.h
+# made from Teenage Engineering's own pictures on your unit (tape-sounds/quantize/popup_art.py): not ours to share
+tape-sounds/quantize/popup_art.h
 # opxy-deluxe: the amp model and cab response are trained on/taken from TONE3000 captures (personal use): local only
 opxy-deluxe/extension/dweights.h
 opxy-deluxe/*.v[0-9]

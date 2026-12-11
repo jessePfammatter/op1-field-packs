@@ -1,4 +1,4 @@
-// tape sounds, version 5: each tape keeps its own eight synth and eight drum sounds.
+// tape sounds, version 9 (its first lines written at version 5): each tape keeps its own eight synth and eight drum sounds.
 //
 // The unit's synth and drum slots are the same for every tape. This pack ties them to the tape:
 //   - Each tape gets an id, kept in the tape's own file as the member tapesounds_id (a string of eight hex digits).
@@ -77,6 +77,24 @@
 //     and the tape keeps them from then on. The tape on screen at power-on still keeps what plays: the unit's own file
 //     holds the mixer as that tape left it.
 //
+// Version 9 (the owner's "best of" pack: his utility features in one place):
+//   - QUANTIZE: the quantize pack (version 2) is a part of this one now, quantize/quantize.cpp, unchanged in what it
+//     does: lift one track, hold tape + split, the hits move onto the grid, drop. Its working memory is the card's
+//     fifth ask (2 MiB); its options QUANTIZE (on/off), STRENGTH and GRID are this card's.
+//   - THRESHOLD REC: threshold.cpp, new. While REC is held on a stopped tape, or the tape is armed (shift + REC), the
+//     first sound on the input over the level starts the take; an armed tape also starts on a key. Level: THRESHOLD,
+//     TE (the unit's own input-screen knob) or -60 to -24 dBFS. A listening sound stage (master_out) reads the input;
+//     no place of the firmware is changed.
+//   - Each part has its switch on the pack's settings page (PACKS > TAPE SOUNDS; settings.cpp, since 9.2).
+//   - ts_frame calls the parts in this order: the mixer, the sounds, quantize, threshold, the settings page. ts_input offers a key to
+//     the settings page first (9.2, only while it shows), then quantize, then to the sounds' key guard, then to threshold.
+//   - 9.1 (12/11, after the first run on the unit: a take started on the input with the input not in use): THRESHOLD
+//     REC listens only while the input reaches the tape: the input key on, or the synth sound in place on AMP or the
+//     vocoder. Otherwise REC held and armed are the unit's own.
+//   - 9.2 (12/11, Jesse: "put stuff in submenus ... as we add stuff it will get confusing in just 1 big list"): the
+//     options ask names `open`, and settings.cpp draws the pack's own settings page, laid out as the unit's, with the
+//     settings in groups (PER TAPE, QUANTIZE, THRESHOLD). The options and their names in .options are unchanged.
+//
 // Files, in the pack's hidden folder (user/pf/tapesounds/):
 //   t<id>/synth_slots.json, t<id>/drum_slots.json   a tape's set of each kind
 //   t<id>/synth_N.raw, t<id>/drum_N.raw              its sampler and drum kit recordings (while not on the slots)
@@ -136,6 +154,13 @@ static const char* kind_name(u32 k) { return k ? "drum" : "synth"; }
 // its own; it meets this file through these two functions.
 extern "C" void save_mod_part_frame(const Op1fFrame* now) OP1F_NAMED("save_mod_part_frame");
 extern "C" void save_mod_part_changed(unsigned where, unsigned which, unsigned how) OP1F_NAMED("save_mod_part_changed");
+// Version 9: the quantize part (quantize/quantize.cpp) and the threshold part (threshold.cpp), each compiled on its own.
+extern "C" void qz_part_frame(const Op1fFrame* now) OP1F_NAMED("qz_part_frame");
+extern "C" int qz_part_input(const Op1fInput* e) OP1F_NAMED("qz_part_input");
+extern "C" void th_part_frame(const Op1fFrame* now) OP1F_NAMED("th_part_frame");
+extern "C" int th_part_input(const Op1fInput* e) OP1F_NAMED("th_part_input");
+extern "C" void st_part_frame(const Op1fFrame* now) OP1F_NAMED("st_part_frame");     // settings.cpp (9.2)
+extern "C" int st_part_input(const Op1fInput* e) OP1F_NAMED("st_part_input");
 
 enum { OPTION_SOUNDS = 0 };     // the card's option SOUNDS PER TAPE (option 1, MIXER PER TAPE, is save_mod.cpp's)
 
@@ -168,11 +193,18 @@ static volatile u32 keys_held_back;
 
 extern "C" int ts_input(const Op1fInput* e) OP1F_NAMED("ts_input");
 extern "C" int ts_input(const Op1fInput* e) {
-    if (!key_guard) return 0;
-    if (e->what != (u32)OP1F_DOWN && e->what != (u32)OP1F_DOWN_SHIFT) return 0;
-    if (e->key < 13u || e->key > 53u || e->key == 38u) return 0;
-    ++keys_held_back;
-    return 1;
+    if (st_part_input(e)) return 1;                     // version 9.2: the settings page, while it is shown
+    // version 9: quantize first (tape + split, and lift, drop and split while it works); its "seen" (the tape key,
+    // whose up it must have) lets the key go on like a 0
+    int q = qz_part_input(e);
+    if (q != 0 && q != (int)OP1F_SEEN) return q;
+    if (key_guard && (e->what == (u32)OP1F_DOWN || e->what == (u32)OP1F_DOWN_SHIFT) && e->key >= 13u && e->key <= 53u
+        && e->key != 38u) {
+        ++keys_held_back;
+        return 1;
+    }
+    th_part_input(e);                                   // only looks (and on an armed tape makes the wait REC held's)
+    return q;
 }
 
 // The notes heard (level 5), on whatever thread asks for them: a bit a held note of each instrument, and a count of
@@ -1062,6 +1094,9 @@ extern "C" void ts_frame(const Op1fFrame* now) {
     if (now->bytes < (u32)FRAME_LEVEL_4) return;
     save_mod_part_frame(now);                           // version 7: the mixer's part first, as tape recall calls it
     sounds_frame(now);
+    qz_part_frame(now);                                 // version 9: quantize
+    th_part_frame(now);                                 // version 9: threshold recording
+    st_part_frame(now);                                 // version 9.2: the settings page with groups
 }
 
 static void sounds_frame(const Op1fFrame* now) {
@@ -1071,7 +1106,7 @@ static void sounds_frame(const Op1fFrame* now) {
         st.start_ms = now->ms;
         st.first_ms = now->ms;
         rng = now->ms ^ 0xa5a5a5a5u;
-        SAY(3, 17, "tape sounds 8: started");
+        SAY(3, 17, "tape sounds 9: started");
     }
     watch_notes(now);
     // Keys are held back only while a load is asked or just landed; a guard is never left on by a phase that ended.

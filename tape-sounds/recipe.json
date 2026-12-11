@@ -1,23 +1,32 @@
 {
-  "about": "tape sounds: each tape keeps its own eight synth and eight drum sounds and its master settings. Sounds: when the unit switches to another tape, the sounds on the slots are saved as the tape's set in this pack's hidden folder, and the new tape's set is put back on the slots; slots whose sound is the same on both tapes are not loaded again, the slot each instrument plays is loaded last, note keys are held back while a load runs, and the sets are saved one file a frame. Master settings: save_mod.cpp, save mod 4 by Reverdy-Carrasco (MIT, its notice at its top) as tape recall 5 has it, keeps the master EQ, the master effect with its switch, the compressor, M1 and M2 and the tape speed as the member save_mod of the tape's file. A tape that keeps no master settings yet gets the factory mixer when the unit switches to it (the tape on screen at power-on keeps what plays). Two switches in the settings under PACKS, TAPE SOUNDS, both on from the start: SOUNDS PER TAPE and MIXER PER TAPE. Needs base 58 (sound sets). It changes no place of the firmware.",
+  "about": "tape sounds: the owner's utility pack for the tape, in four parts, each with a switch under PACKS, TAPE SOUNDS. SOUNDS PER TAPE: each tape keeps its own eight synth and eight drum sounds; when the unit switches tapes, the slots' sounds are saved as the old tape's set in this pack's hidden folder and the new tape's set is put back, slots whose sound is the same on both tapes are not loaded again, the slot each instrument plays is loaded last, note keys are held back while a load runs, and the sets are saved one file a frame. MIXER PER TAPE: save_mod.cpp, save mod 4 by Reverdy-Carrasco (MIT, its notice at its top) as tape recall 5 has it, keeps the master EQ, the master effect with its switch, the compressor, M1, M2 and the tape speed as the member save_mod of the tape's file; a tape that keeps none gets the factory mixer. QUANTIZE (quantize/quantize.cpp, formerly the quantize pack): lift one tape track, hold tape and press split, and the hits move toward the tape's grid by STRENGTH on GRID; drop puts it back. THRESHOLD REC (threshold.cpp): while REC is held on a stopped tape or the tape is armed, the first sound on the input over THRESHOLD (TE's input-screen knob, or -60 to -24 dBFS) starts the take by pressing PLAY; an armed tape also starts on a key. A listening sound stage reads the input. Needs base 58 (sound sets). It changes no place of the firmware.",
   "name": "tape sounds",
-  "version": 8,
+  "version": 9,
   "interface": 1,
   "build": "build_r4c_tapesounds",
   "sources": [
     "examples/tapesounds/tapesounds.cpp",
     "examples/tapesounds/save_mod.cpp",
-    "examples/tapesounds/tapesounds_card.s"
+    "examples/tapesounds/quantize/quantize.cpp",
+    "examples/tapesounds/threshold.cpp",
+    "examples/tapesounds/settings.cpp",
+    "examples/tapesounds/tapesounds_card.s",
+    "examples/tapesounds/tapesounds_pictures.s"
   ],
   "works_with": [],
   "serves": [],
   "exports": [],
-  "pictures": [],
+  "pictures": [
+    {
+      "name": "settings.svg",
+      "file": "examples/tapesounds/settings.svg.make"
+    }
+  ],
   "card": {
     "level": 7,
     "frame": "ts_frame",
     "pick": null,
-    "pictures": false,
+    "pictures": true,
     "input": "ts_input",
     "folders": [
       {
@@ -68,7 +77,7 @@
         "kind": "options",
         "name": "tapesounds",
         "changed": null,
-        "open": null,
+        "open": "ts_open",
         "options": [
           {
             "name": "SOUNDS PER TAPE",
@@ -81,8 +90,69 @@
             "choices": null,
             "first": true,
             "category": "packs"
+          },
+          {
+            "name": "QUANTIZE",
+            "choices": null,
+            "first": true,
+            "category": "packs"
+          },
+          {
+            "name": "STRENGTH",
+            "low": 0,
+            "high": 100,
+            "first": 100,
+            "category": "packs"
+          },
+          {
+            "name": "GRID",
+            "choices": [
+              "1/8",
+              "1/16",
+              "1/32",
+              "1/8T",
+              "1/16T"
+            ],
+            "first": 1,
+            "category": "packs"
+          },
+          {
+            "name": "THRESHOLD REC",
+            "choices": null,
+            "first": true,
+            "category": "packs"
+          },
+          {
+            "name": "THRESHOLD",
+            "choices": [
+              "TE",
+              "-60",
+              "-54",
+              "-48",
+              "-42",
+              "-36",
+              "-30",
+              "-24"
+            ],
+            "first": 0,
+            "category": "packs"
           }
         ]
+      },
+      {
+        "kind": "memory",
+        "name": "quantize",
+        "bytes": 2097152,
+        "align": 32
+      },
+      {
+        "kind": "stage",
+        "name": "threshold",
+        "point": "master_out",
+        "cycles": 4000,
+        "listens": true,
+        "memory": null,
+        "process": "th_process"
       }
     ]
   },

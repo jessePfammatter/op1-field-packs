@@ -13,7 +13,7 @@ import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXPORT = os.path.join(HERE, 'qtapes', 'play day')
-HARNESS = os.path.join(os.path.dirname(HERE), 'quantize-src', 'qcore_test')
+HARNESS = os.path.join(os.path.dirname(HERE), 'my-packs', 'tape-sounds', 'quantize', 'qcore_test')
 TAPE, FRAMES, CHUNKS = 3, 16384, 969
 CLIP_PART_START = {0: 26624, 1: 26880, 2: 27136, 3: 27392}     # 512 KiB units
 TAPE_PART_START = 8192 + 2048 * (TAPE - 1)

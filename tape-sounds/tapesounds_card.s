@@ -22,17 +22,17 @@ op1f_card_tape_sounds_level:
 .global op1f_card_tape_sounds
 .type op1f_card_tape_sounds, STT_OBJECT
 op1f_card_tape_sounds:
-    .long 0x44524143, 64, 7, 8
+    .long 0x44524143, 64, 7, 9
     .ascii "tape sounds"
     .fill 5, 1, 0
     .long ts_frame
-    .long 0
+    .long op1f_art_tape_sounds
     .long 0
     .long ts_input
     .long op1f_card_tape_sounds_folders
     .long 1
     .long op1f_card_tape_sounds_asks
-    .long 4
+    .long 6
 .size op1f_card_tape_sounds, .-op1f_card_tape_sounds
 .global op1f_card_tape_sounds_folders
 .type op1f_card_tape_sounds_folders, STT_OBJECT
@@ -49,7 +49,9 @@ op1f_card_tape_sounds_asks:
     .long 6, 324, op1f_card_tape_sounds_ask_0
     .long 2, 32, op1f_card_tape_sounds_ask_1
     .long 4, 36, op1f_card_tape_sounds_ask_2
-    .long 10, 708, op1f_card_tape_sounds_ask_3
+    .long 10, 712, op1f_card_tape_sounds_ask_3
+    .long 4, 36, op1f_card_tape_sounds_ask_4
+    .long 3, 44, op1f_card_tape_sounds_ask_5
 .size op1f_card_tape_sounds_asks, .-op1f_card_tape_sounds_asks
 .global op1f_card_tape_sounds_ask_0
 .type op1f_card_tape_sounds_ask_0, STT_OBJECT
@@ -96,13 +98,13 @@ op1f_card_tape_sounds_ask_2:
 .global op1f_card_tape_sounds_ask_3
 .type op1f_card_tape_sounds_ask_3, STT_OBJECT
 op1f_card_tape_sounds_ask_3:
-    .long 708
+    .long 712
     .ascii "tapesounds"
     .fill 6, 1, 0
     .long 0
     .long 0
     .long 0
-    .long 2
+    .long 7
     .ascii "SOUNDS PER TAPE"
     .fill 1, 1, 0
     .long 66048
@@ -125,5 +127,92 @@ op1f_card_tape_sounds_ask_3:
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
-    .fill 504, 1, 0
+    .ascii "QUANTIZE"
+    .fill 8, 1, 0
+    .long 66048
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .ascii "STRENGTH"
+    .fill 8, 1, 0
+    .long 6553602
+    .byte 0, 100
+    .fill 62, 1, 0
+    .ascii "GRID"
+    .fill 12, 1, 0
+    .long 66817
+    .ascii "1/8"
+    .fill 5, 1, 0
+    .ascii "1/16"
+    .fill 4, 1, 0
+    .ascii "1/32"
+    .fill 4, 1, 0
+    .ascii "1/8T"
+    .fill 4, 1, 0
+    .ascii "1/16T"
+    .fill 3, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .ascii "THRESHOLD REC"
+    .fill 3, 1, 0
+    .long 66048
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .fill 8, 1, 0
+    .ascii "THRESHOLD"
+    .fill 7, 1, 0
+    .long 2049
+    .ascii "TE"
+    .fill 6, 1, 0
+    .ascii "-60"
+    .fill 5, 1, 0
+    .ascii "-54"
+    .fill 5, 1, 0
+    .ascii "-48"
+    .fill 5, 1, 0
+    .ascii "-42"
+    .fill 5, 1, 0
+    .ascii "-36"
+    .fill 5, 1, 0
+    .ascii "-30"
+    .fill 5, 1, 0
+    .ascii "-24"
+    .fill 5, 1, 0
+    .fill 84, 1, 0
+    .long ts_open
 .size op1f_card_tape_sounds_ask_3, .-op1f_card_tape_sounds_ask_3
+.global op1f_card_tape_sounds_ask_4
+.type op1f_card_tape_sounds_ask_4, STT_OBJECT
+op1f_card_tape_sounds_ask_4:
+    .long 36
+    .ascii "quantize"
+    .fill 8, 1, 0
+    .long 0
+    .long 0
+    .long 2097152
+    .long 32
+.size op1f_card_tape_sounds_ask_4, .-op1f_card_tape_sounds_ask_4
+.global op1f_card_tape_sounds_ask_5
+.type op1f_card_tape_sounds_ask_5, STT_OBJECT
+op1f_card_tape_sounds_ask_5:
+    .long 44
+    .ascii "threshold"
+    .fill 7, 1, 0
+    .long 1
+    .long 0
+    .long 3
+    .long 4000
+    .long 0
+    .long th_process
+.size op1f_card_tape_sounds_ask_5, .-op1f_card_tape_sounds_ask_5
