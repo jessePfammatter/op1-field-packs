@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "version": 3,
+      "date": "2026-12-11",
+      "items": [
+        "No faint pulse in silence with the tremolo up.",
+        "TUBE WARM UP in settings, under PACKS, TUBES: off plays at once."
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-11",
+      "items": [
+        "The amp warms up: about three seconds of quiet while the tubes glow, then the sound comes in."
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-12-10",
+      "items": [
+        "First release."
+      ]
+    }
+  ]
+}
