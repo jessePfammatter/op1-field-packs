@@ -1,0 +1,14 @@
+{
+  "id": "tubes",
+  "name": "tubes",
+  "description": "A '66 Deluxe Reverb amp, cab, spring and vibrato on Aux 5's input. Knobs: its master filter page; amp on/off: Aux 5 Shift.",
+  "claims": [],
+  "actions": [],
+  "live_input": {
+    "controls": true
+  },
+  "master_processor": {
+    "artwork": "artwork/tubes.svg",
+    "state_id": "tubes"
+  }
+}

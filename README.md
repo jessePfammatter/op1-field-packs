@@ -16,8 +16,9 @@ Two packs for the [open-field](https://github.com/LaP0573/open-field) loader on 
 | [tape sounds](tape-sounds/) | Tape utilities in one pack, each with its own switch: each tape keeps its own sounds and mixer; quantize a lifted drum part onto the grid (tape + split); and threshold recording, where sound on the input starts the take. |
 | [tubes](tubes/) | A '65/'66 Deluxe Reverb amp, cab and spring for the AMP engine, with its own page of glowing tubes. Its model comes from MaestrodiMusica's captures, shared with his permission. |
 
-And one for the OP-XY: [opxy-deluxe](opxy-deluxe/), an amp, cab and spring on the line input, for
-[Open-XY](https://github.com/etcetc000/open-xy). Its trained model stays out of the repository (see its README).
+And for the OP-XY, on [Open-XY](https://github.com/etcetc000/open-xy): [opxy-tubes](opxy-tubes/), the same tubes amp
+on the line input, with the same model and its own glowing-tubes page. [opxy-deluxe](opxy-deluxe/) is its earlier
+version, whose trained model stays out of the repository (see its README).
 
 `tests/` holds the emulator scripts both packs were tested with ([op1emu](https://github.com/atticusmas/op1emu)).
 

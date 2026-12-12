@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "tubes",
+  "name": "tubes",
+  "parameters": [
+    {"id": "volume", "label": "volume", "default": 0.4, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent"},
+    {"id": "treble", "label": "treble", "default": 0.5, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent"},
+    {"id": "bass", "label": "bass", "default": 0.5, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent"},
+    {"id": "reverb", "label": "reverb", "default": 0.3, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent"},
+    {"id": "speed", "label": "speed", "default": 0.4, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent", "control": 0},
+    {"id": "depth", "label": "depth", "default": 0, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent", "control": 1},
+    {"id": "bright", "label": "bright", "default": 0.25, "mapping": {"kind": "enum", "labels": ["off", "on"]}, "display": "enum", "control": 2},
+    {"id": "sag", "label": "sag", "default": 0, "mapping": {"kind": "linear", "minimum": 0, "maximum": 10}, "display": "percent", "control": 3}
+  ],
+  "presets": {},
+  "resources": {
+    "display": {"stateBytes": 8, "stateAlignment": 4, "paths": 0, "points": 0, "nodes": 2, "texts": 0, "palette": 8}
+  }
+}
