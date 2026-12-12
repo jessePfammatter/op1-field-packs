@@ -78,7 +78,8 @@ python3 tools/pack_build.py build3 --recipe examples/deluxe/recipe.json --profil
 ```
 
 The page's pictures are made by `tubes_gen.py tart_masks.h` and the fx train pedal by `tubes_wagon_gen.py
-tubes_wagon.h` (Python 3 with Pillow and NumPy). `dcore_test.cpp` runs the sound on a Mac, and `render.py` runs a WAV
+tubes_wagon.h`, the install page's thumbnail by `thumb_gen.py tubes_gen.py out.png 4` then
+`thumb_light.py out.png pictures/thumb.png` (Python 3 with Pillow and NumPy). `dcore_test.cpp` runs the sound on a Mac, and `render.py` runs a WAV
 through it. To train a model from your own TONE3000 downloads, see [model-tools](../model-tools/).
 
 ## Disclaimer

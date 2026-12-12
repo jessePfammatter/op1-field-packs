@@ -38,6 +38,10 @@ tubes/*
 !tubes/dcore_test.cpp
 !tubes/render.py
 !tubes/tubes.pack
+!tubes/changes.json
+!tubes/manual.md
+!tubes/thumb_gen.py
+!tubes/thumb_light.py
 !tubes/fonts/
 !tubes/pictures/
 # opxy-tubes: the same model as tubes/ (same permission), so its dweights.h is kept; backups stay local
